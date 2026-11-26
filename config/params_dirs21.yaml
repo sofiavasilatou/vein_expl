@@ -1,0 +1,30 @@
+# Older DEMO_VPASS_BIRRT_3D_video.m: 22 sampling directions (one repeated -> 21 used).
+# Load it AFTER params.yaml so it overrides only this parameter:
+#   ros2 run vpass3d_planner explorer_node --ros-args \
+#       --params-file .../config/params.yaml --params-file .../config/params_dirs21.yaml
+/**:
+  ros__parameters:
+    planner:
+      samplingDirectionsXYZ: [
+         1.0,  0.0,  0.0,
+        -1.0,  0.0,  0.0,
+         0.0,  1.0,  0.0,
+         0.0, -1.0,  0.0,
+         0.0,  0.0,  1.0,
+         0.0,  0.0, -1.0,
+         1.0,  1.0,  0.0,
+         1.0, -1.0,  0.0,
+        -1.0, -1.0,  0.0,
+         0.0, -1.0, -1.0,
+         0.0,  1.0, -1.0,
+         0.0,  1.0, -1.0,
+         1.0,  0.0,  1.0,
+         1.0,  0.0, -1.0,
+        -1.0,  0.0, -1.0,
+         1.0,  1.0,  1.0,
+         1.0, -1.0,  1.0,
+         1.0,  1.0, -1.0,
+        -1.0,  1.0, -1.0,
+        -1.0, -1.0,  1.0,
+         1.0, -1.0, -1.0,
+        -1.0, -1.0, -1.0]

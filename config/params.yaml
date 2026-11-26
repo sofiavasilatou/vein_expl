@@ -1,0 +1,114 @@
+# Parameters shared by geo_probe_node and explorer_node (and read by the launch file
+# to build the Gazebo world).  planner.* names are IDENTICAL to the MATLAB cfg fields
+# of DEMO_VPASS_BIRRT_3D_video.m, values = that demo unless marked.
+/**:
+  ros__parameters:
+    # ---------------- map / world
+    map_file: ""                 # "" = packaged MS_3D_minotaur.mat; or MS_3D_synthetic.mat or a full path
+    map_variable: "MS3D"
+    voxel_size: 0.5              # m per voxel (50 voxels -> 25 m cube, like the MINOTAUR world)
+    map_origin: [0.0, 0.0, 0.0]  # world position (m) of the centre of voxel [row 1, col 1, slice 1]
+
+    # ---------------- localisation switch
+    localization_mode: "ekf"     # "ekf"    = IMU + control-model EKF (realistic, drifts)
+                                 # "matlab" = Gazebo true pose + MATLAB noise model (as in the demo)
+
+    # ---------------- point mass + controller (force control, F = m a)
+    mass: 1.0                    # kg (also written into the world)
+    damping: 2.0                 # N s/m, drag of the rock on the sliders (stops the robot when F = 0)
+    kp_position: 1.5             # 1/s   position error -> desired velocity
+    kv_velocity: 4.0             # 1/s   velocity error -> force
+    max_speed: 0.5               # m/s
+    max_force: 4.0               # N
+    arrive_tolerance: 0.04       # m, waypoint reached
+    move_timeout: 30.0           # s
+    zupt_after: 1.0              # s standing still before zero-velocity updates (ekf mode)
+    control_rate: 50.0           # Hz
+    marker_rate: 1.0             # Hz RViz markers
+    imu_acc_std: 0.02            # m/s^2 IMU noise (written into the world)
+    imu_acc_bias: 0.01           # m/s^2 IMU bias
+    ekf:
+      acc_noise: 0.05
+      bias_walk: 0.002
+      zupt_std: 0.01
+      control_std: 0.15
+    stop_at_ore_surface_fraction: 0.95 # STOP RULE: stop when 95% of the TRUE ore surface is measured
+                                       # (simulation only, uses the ground truth); 0 = off
+    stall_minutes: 30.0                # ... or stop if the measured ore surface has not grown for 30 min; 0 = off
+    max_run_minutes: 240.0             # ... or stop after 4 hours in total; 0 = off
+    results_dir: "~/vpass3d_results"
+    show_plot: true
+
+    # ---------------- planner (MATLAB cfg)
+    planner:
+      startHeadVoxel: [8, 21, 15]        # [row col slice]; MINOTAUR: host rock 3 voxels from the ore
+                                         # (MS_3D_synthetic demo: [10, 15, 30])
+      nModules: 12
+      linkLengthCells: 1.0
+      bodyRadiusCells: 0.2
+      veinThreshold: 20.0
+      sensorRadius: 1
+      bodyObservationRadius: 1
+      initialBodyObservationRadius: 1
+      vpassLayerDimension: 1
+      vpassLayerWeight: 0.0
+      maxMotionSteps: 100000              # safety limit only (DEMO: 3000)
+      stopWhenVeinMapped: false           # NEW: stop when no reachable frontier touches measured ore
+      veinMappedPatience: 3               #      ... for this many replans in a row
+      veinStallReplans: 100               # NEW: also stop when no new ore voxel was measured in this many replans (0 = off)
+      maxStalledReplans: 25
+      targetCoverageFraction: 1.0
+      replanDistanceCells: 1.0
+      maxConfigsPerReplan: 100
+      samplingSteps: 3
+      samplingStepLengthCells: 1.0
+      samplingDirectionsXYZ: [           # rows of [x y z]
+        1.0, 0.0, 0.0,
+        -1.0, 0.0, 0.0,
+        0.0, 1.0, 0.0,
+        0.0, -1.0, 0.0,
+        0.0, 0.0, 1.0,
+        0.0, 0.0, -1.0,
+        1.0, 1.0, 0.0,
+        1.0, -1.0, 0.0,
+        -1.0, 1.0, 0.0,
+        -1.0, -1.0, 0.0,
+        0.0, 1.0, 1.0,
+        0.0, 1.0, -1.0,
+        0.0, -1.0, 1.0,
+        0.0, -1.0, -1.0,
+        1.0, 0.0, 1.0,
+        1.0, 0.0, -1.0,
+        -1.0, 0.0, 1.0,
+        -1.0, 0.0, -1.0,
+        1.0, 1.0, 1.0,
+        1.0, 1.0, -1.0,
+        1.0, -1.0, 1.0,
+        1.0, -1.0, -1.0,
+        -1.0, 1.0, 1.0,
+        -1.0, 1.0, -1.0,
+        -1.0, -1.0, 1.0,
+        -1.0, -1.0, -1.0]
+      recoverySamplingSteps: 8
+      maxStageCandidates: 16
+      maxGoalConfigsPerStage: 2
+      forwardObjectiveWeight: 0.25
+      departureObjectiveWeight: 0.25
+      targetVeinClearanceCells: 0.8
+      approachClearanceScale: 3.0
+      approachObjectiveWeight: 10.0
+      frontierGainReward: 0.5
+      frontierExpansionReward: 0.1
+      frontierDistanceWeight: 1.0
+      veinFrontierReward: 5.0
+      knownVeinTraversalWeight: 15.0
+      localizationPositionNoiseStd: 0.02   # used only in "matlab" mode
+      localizationAngleNoiseStd: 0.01      # used only in "matlab" mode
+      jointEncoderNoiseStd: 0.005          # used only in "matlab" mode
+      geoSensorNoiseStd: 0.0
+      randomSeed: 1
+      maxRRTIterations: 3000               # snake3d_birrt_plan defaults
+      rrtStep: 1.0
+      edgeResolution: 0.2
+      goalBias: 0.12
+

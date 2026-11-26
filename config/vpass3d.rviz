@@ -1,0 +1,54 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+Visualization Manager:
+  Class: ""
+  Displays:
+    - Class: rviz_default_plugins/Grid
+      Name: Grid
+      Enabled: true
+      Cell Size: 1
+      Plane Cell Count: 26
+      Offset: {X: 12.25, Y: 12.25, Z: -0.25}
+      Color: 160; 160; 164
+    - Class: rviz_default_plugins/MarkerArray
+      Name: Map, snake and plan
+      Enabled: true
+      Topic:
+        Value: /vpass3d/markers
+    - Class: rviz_default_plugins/Path
+      Name: True head path
+      Enabled: true
+      Topic:
+        Value: /vpass3d/true_path
+      Color: 20; 20; 20
+      Line Style: Lines
+    - Class: rviz_default_plugins/Path
+      Name: Estimated head path (EKF)
+      Enabled: true
+      Topic:
+        Value: /vpass3d/est_path
+      Color: 25; 90; 255
+      Line Style: Lines
+    - Class: rviz_default_plugins/Pose
+      Name: Estimated pose
+      Enabled: true
+      Topic:
+        Value: /vpass3d/estimated_pose
+      Shape: Axes
+  Global Options:
+    Background Color: 245; 245; 245
+    Fixed Frame: world
+    Frame Rate: 15
+  Tools:
+    - Class: rviz_default_plugins/MoveCamera
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Distance: 45
+      Focal Point: {X: 12.25, Y: 12.25, Z: 10}
+      Pitch: 0.55
+      Yaw: 3.9
+Window Geometry:
+  Height: 900
+  Width: 1400
