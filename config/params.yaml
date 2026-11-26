@@ -53,9 +53,9 @@
       vpassLayerDimension: 1
       vpassLayerWeight: 0.0
       maxMotionSteps: 100000              # safety limit only (DEMO: 3000)
-      stopWhenVeinMapped: false           # NEW: stop when no reachable frontier touches measured ore
-      veinMappedPatience: 3               #      ... for this many replans in a row
-      veinStallReplans: 100               # NEW: also stop when no new ore voxel was measured in this many replans (0 = off)
+      stopWhenVeinMapped: false           # stop when no reachable frontier touches measured ore
+      veinMappedPatience: 3               # for this many replans in a row
+      veinStallReplans: 100               # stop when no new ore voxel is measured in this many replans (0 = off)
       maxStalledReplans: 25
       targetCoverageFraction: 1.0
       replanDistanceCells: 1.0

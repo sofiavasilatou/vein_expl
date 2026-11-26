@@ -5,7 +5,7 @@
   <version>0.1.0</version>
   <description>3-D VPASS + snake Bi-RRT ore exploration (Python/ROS 2 port of the MATLAB code) with a
     point-mass Ignition Gazebo simulation.</description>
-  <maintainer email="user@todo.todo">maintainer</maintainer>
+  <maintainer email="sofizug@gmail.com">Sofia</maintainer>
   <license>TODO</license>
 
   <exec_depend>rclpy</exec_depend>

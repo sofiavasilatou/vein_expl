@@ -1,18 +1,18 @@
-# Adds actuator odometry to the EKF (localization_mode: ekf).
-# Load it AFTER params.yaml (and after params_dirs21.yaml if you use it):
+# Actuator odometry for the EKF (localization_mode: ekf).
+# Load after params.yaml (and after params_dirs21.yaml if used):
 #   ros2 run vpass3d_planner explorer_node --ros-args \
 #       --params-file .../config/params.yaml --params-file .../config/params_odometry.yaml
 #
-# Real robot: the pushers report how far / how fast they extend (ActuatorStatus pos, speed).
-# Simulation: the true speed of the point mass, over-read by the pad slip, plus noise.
+# Odometry = actuator velocity (extension speed of the pushers).
+# In simulation: point-mass velocity scaled by the pad slip, plus noise.
 /**:
   ros__parameters:
     odometry:
       enabled: true
       rate: 20.0          # Hz
-      slip: 0.02          # pads slip: the robot moves 2% less than the actuators report
+      slip: 0.02          # robot moves 2% less than the actuators report
       noise_std: 0.01     # m/s
-    beacons:              # absolute position fixes; set enabled: true to add them later
+    beacons:              # absolute position fixes
       enabled: false
       period: 60.0        # s between fixes
       std: 0.15           # m

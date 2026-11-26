@@ -1,26 +1,11 @@
 #!/usr/bin/env python3
 """VPASS + snake Bi-RRT exploration in Gazebo with a point mass.
 
-The decision logic is the port of the MATLAB code (core/explorer.py,
-same generator as the offline run). This node is its executor:
-
-* planner        runs in a worker thread (core.Explorer.run generator)
-* motion         the point mass follows the snake HEAD of every planned
-                 configuration; 3-D cascade controller (position -> velocity
-                 -> force) publishes forces on the jx/jy/jz sliders (F = m a)
-* sensing        asks geo_probe_node for magnetic-susceptibility readings at
-                 the head and at the body modules (body shape from the
-                 planner's snake model, placed at the robot's real position)
-* localisation   localization_mode:
-                   'ekf'    IMU + control-model EKF (ekf.py); the controller
-                            and the map registration use the EKF estimate
-                   'matlab' Gazebo ground truth + the MATLAB noise model
-                            (localizeFromInitial, *NoiseStd parameters)
-* RViz           /vpass3d/markers (measured ore/host, inferred interior, snake
-                 body, planned head path, stage/frontier), /vpass3d/true_path,
-                 /vpass3d/est_path
-* results        ~/vpass3d_results/vpass3d_gz_<time>.npz (+ .png) at the end
-                 or on Ctrl+C;  plot again with  ros2 run vpass3d_planner plot_results
+Runs the planner (core/explorer.py) in a worker thread and moves the point mass
+along the planned head positions with a position/velocity/force controller on the
+jx/jy/jz sliders. Probe readings come from geo_probe_node. Localisation is the
+EKF (ekf.py) or, with localization_mode 'matlab', ground truth plus the MATLAB
+noise model. Results are saved to ~/vpass3d_results/ at the end or on Ctrl+C.
 """
 import math
 import os
